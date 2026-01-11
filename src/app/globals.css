@@ -1,26 +1,156 @@
-@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Basic color variables (override as needed) */
+:root{
+    --bg: #ffffff;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --surface: #f8fafc;
+    --text: #111827;
+    --accent: #4f46e5;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Page reset helpers (keep minimal) */
+* { box-sizing: border-box; }
+html,body { height: 100%; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color: var(--text); background: var(--bg); }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* components (replace Tailwind utility usage with these classes) */
+.header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    font-weight: 600;
+    font-size: 1.125rem; /* ~text-lg */
+}
+
+/* Nav layout */
+.nav {
+    width: 100%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 30;
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Brand */
+.nav-brand {
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    color: var(--text);
+    margin-right: 0.5rem;
+}
+
+/* Primary links (desktop) */
+.nav-links {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li { margin: 0; }
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.5rem;
+    text-decoration: none;
+    color: var(--muted);
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--text);
+    background: rgba(0,0,0,0.02);
+}
+
+.nav-link-active {
+    color: var(--accent);
+    font-weight: 600;
+    background: rgba(79,70,229,0.06);
+}
+
+/* Auth area / right side */
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto; /* ensure right alignment when nav-inner is flex */
+}
+
+/* Utility to support Tailwind-like class used in components */
+.ml-auto { margin-left: auto !important; }
+
+/* Toggle button */
+.nav-toggle {
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    cursor: pointer;
+}
+
+/* Mobile menu (appears under the nav when rendered) */
+.nav-mobile {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 6px 18px rgba(15,23,42,0.08);
+    padding: 0.75rem 1rem;
+    z-index: 40;
+}
+
+/* make nav-mobile links stack vertically if .block or default */
+.nav-mobile .nav-link,
+.nav-mobile .block {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+}
+
+/* small responsive tweaks */
+@media (max-width: 720px) {
+    .nav-links { display: none; } /* hide desktop links on small screens; mobile menu will render when open */
+    .nav-auth { gap: 0.25rem; }
+}
+.btnPrimary {
+    font-weight: 600;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 6px;
+    padding: 8px 12px;
+    display: inline-block;
+    text-decoration: none;
 }
